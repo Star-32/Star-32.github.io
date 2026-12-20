@@ -135,6 +135,520 @@ long存的下的前提）。</p></li>
       </tags>
   </entry>
   <entry>
+    <title>机器学习</title>
+    <url>/2026/09/12/Mechine-Learning/</url>
+    <content><![CDATA[<h3 id="集中不等式">集中不等式</h3>
+<h5
+id="情况一独立同分布的伯努利变量">情况一：独立同分布的伯努利变量</h5>
+<p>设 <span class="math inline">\(X_1,\cdots,X_n\)</span>
+为独立同分布的伯努利变量，<span
+class="math inline">\(E[X_i]=p\)</span>，则对任意 <span
+class="math inline">\(\delta&gt;0\)</span> 有： <span
+class="math display">\[
+P(|\frac1n\sum _{i=1}^nX_i-p|\ge\delta)\le 2e^{-2n\delta^2}
+\]</span></p>
+<h5
+id="情况二独立同分布的有界随机变量">情况二：独立同分布的有界随机变量</h5>
+<p>设 <span class="math inline">\(X_1,\cdots,X_n\)</span>
+为独立同分布的随机变量，<span
+class="math inline">\(E[X_i]=p\)</span>，<span
+class="math inline">\(X_i\in[0,1]\)</span>，则对任意 <span
+class="math inline">\(\delta&gt;0\)</span> 上式依然成立。</p>
+<h5 id="情况三独立非同有界随机变量">情况三：独立非同有界随机变量</h5>
+<p>设 <span class="math inline">\(X_1,\cdots,X_n\)</span>
+为独立的随机变量，<span class="math inline">\(E[X_i]=p_i\)</span>，<span
+class="math inline">\(X_i\in[0,1]\)</span>，令 <span
+class="math inline">\(p=\frac1n\sum _{i=1}^n p_i\)</span>，则对任意
+<span class="math inline">\(\delta&gt;0\)</span> 上式依然成立。</p>
+<h5 id="情况四无放回抽样">情况四：无放回抽样</h5>
+<p>设 <span class="math inline">\(Y_1,\cdots,Y_n\)</span> 是从 <span
+class="math inline">\(a_1,\cdots,a_N\)</span> 中无放回抽样的样本，令
+<span class="math inline">\(p=\frac1N\sum _{j=1}^Na_j\)</span>，则对任意
+<span class="math inline">\(\delta&gt;0\)</span> 有： <span
+class="math display">\[
+P(\frac1n\sum _{i=1}^nY_i-p\ge \delta)\le e^{-2n\delta^2}
+\]</span> 证明：只需说明 <span
+class="math inline">\(E[e^{t(Y_1+\cdots+Y_n)}]\le
+E[e^{t(X_1+\cdots+X_n)}]\)</span>。两边同时泰勒展开，比较每一项，由于
+<span class="math inline">\(Y_i,Y_j\)</span> 负相关导致一定有 <span
+class="math inline">\(E[Y_{i_1},\cdots,Y_{i_k}]&lt;E[X_{i_1},\cdots,X_{i_k}]\)</span>。</p>
+<h3 id="pac-学习框架">PAC 学习框架</h3>
+<p>导论：本部分的目标是证明机器学习中的泛化性问题。感性理解来说：如果训练集在目标分布中采样，且训练集足够大，则模型在训练集中的表现高概率和模型在整个分布中的表现相同。以下先从基本定义开始，先给出假设集有限情况下的证明；再引入
+growth function 与 VC-维的概念，借助 Sauer 引理给出一般情形的证明。</p>
+<blockquote>
+<p><strong>定义（泛化误差）</strong>：对于一个假设 <span
+class="math inline">\(h\)</span>，和一个分布 <span
+class="math inline">\(D\)</span>，其泛化误差定义为 <span
+class="math display">\[
+R(h)=P_{x\sim D}[h(x)\ne y]=E_{x\sim D}[1_{h(x)\ne y}]
+\]</span></p>
+</blockquote>
+<blockquote>
+<p><strong>定义（经验误差）</strong>：对于一个假设 <span
+class="math inline">\(h\)</span> 和一组样本 <span
+class="math inline">\(S\)</span>，其经验误差定义为 <span
+class="math display">\[
+\hat R_S(h)=\frac1m\sum _{i=1}^m1_{h(x_i)\ne y_i}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p><strong>定义（PAC-学习）</strong>：如果存在算法 A 和多项式函数 p
+使得对于任意 <span class="math inline">\(\varepsilon&gt;0,
+\delta&gt;0\)</span> 和样本空间 <span class="math inline">\(X\)</span>
+上的任意分布 <span
+class="math inline">\(D\)</span>，对于任意样本大小超过 <span
+class="math inline">\(m=p(1/\varepsilon,1/\delta,n,size(c))\)</span>，满足
+<span class="math display">\[
+P_{S\sim D^m}[R(h_S)\le \varepsilon]\ge 1-\delta
+\]</span> 则称目标概念集 <span class="math inline">\(C\)</span> 为
+PAC-可学习的。</p>
+</blockquote>
+<h5 id="pac-定理有限假设集">PAC-定理：有限假设集</h5>
+<p>接下来我们给出假设集 <span class="math inline">\(H\)</span>
+有限情况下对泛化性的保证：</p>
+<blockquote>
+<p><strong>定理（PAC-泛化性，有限假设集）</strong>：如果一个算法 <span
+class="math inline">\(A\)</span> 对任意的目标概念 <span
+class="math inline">\(c\)</span> 和独立同分布采样的训练集 <span
+class="math inline">\(S\)</span> 都能学习出一个假设 <span
+class="math inline">\(h_S\)</span> 满足 <span class="math inline">\(\hat
+R_S(h_S)=0\)</span>，即训练误差为零，则对 <span
+class="math inline">\(\varepsilon,\delta&gt;0\)</span>，不等式 <span
+class="math inline">\(P_{S\sim D^m}[R(h_S)\le \varepsilon]\ge
+1-\delta\)</span> 在满足以下条件时成立： <span class="math display">\[
+m\ge\frac1\varepsilon(\log|H|+\log\frac1\delta)
+\]</span></p>
+</blockquote>
+<p>该定理说明了两个重要的点：</p>
+<ul>
+<li>只要训练集够大，泛化性就能得到保证；</li>
+<li>模型越复杂（假设空间越大），所需要的训练集也越大。</li>
+</ul>
+<p>下面给出证明：</p>
+<p>首先 VC 理论将“学出的假设 <span
+class="math inline">\(h_S\)</span>”放松条件到“存在一个泛化误差大的假设”，进而可以使用
+Union Bound： <span class="math display">\[
+P(R(h_S)\ge \varepsilon)\le P(\exist h\in H, R(h)\ge \varepsilon \and
+\hat R_S(h)=0)\le \sum _{h\in H}P(R(h)\ge \varepsilon\and \hat R_S(h)=0)
+\]</span> 而对于任意单个确定的假设 <span
+class="math inline">\(h\)</span>，经验误差可视为 <span
+class="math inline">\(n\)</span>
+个独立同分布伯努利变量，泛化误差可视为期望。计算失败概率可得到 <span
+class="math display">\[
+P(\hat R_S(h)=0)=(1-R(h))^n\le (1-\varepsilon)^n\le e^{-n\varepsilon}
+\]</span> 结合以上两个不等式就得到了定理中的结果。</p>
+<h5 id="成长函数与-vc-维">成长函数与 VC-维</h5>
+<p>我们看到，当假设空间无限时，上面使用 Union Bound
+一步就不再可行了。但尽管假设空间无限，其”表征能力“并不是无限的。例如，即使单层感知机的参数是实数（假设空间无限），也无法完成”异或分类“任务。因此我们可以引入如下概念来刻画假设空间的”表征能力“：</p>
+<blockquote>
+<p><strong>定义（成长函数，growth function）</strong>：对于假设空间
+<span class="math inline">\(H\)</span> 和正整数 <span
+class="math inline">\(n\)</span>，其成长函数定义为 <span
+class="math display">\[
+\Pi_H(n)=\max_{\{x_1,\cdots,x_n\}\sub
+X}\bigg|\{(h(x_1),\cdots,h(x_n)):h\in H\}\bigg|
+\]</span> 即大小为 <span class="math inline">\(n\)</span> 的集合 <span
+class="math inline">\(X\)</span> 中最多有多少子集可以由 <span
+class="math inline">\(H\)</span> 表示。</p>
+</blockquote>
+<blockquote>
+<p><strong>定义（打散，shatter）</strong>：对于假设空间 <span
+class="math inline">\(H\)</span>，集合 <span
+class="math inline">\(A=\{x_1,\cdots,x_k\}\)</span> 被打散当且仅当 <span
+class="math display">\[
+\forall b\in \{0,1\}^k,\exist h\in H, h(x_i)=b_i
+\]</span></p>
+</blockquote>
+<blockquote>
+<p><strong>定义（VC-维）</strong>：对于假设空间 <span
+class="math inline">\(H\)</span>，其 VC 维定义为 <span
+class="math display">\[
+d_{VC}=\max\{m:\Pi_H(m)=2^m\}
+\]</span> 即满足会被 <span class="math inline">\(H\)</span>
+打散的最大集合 <span class="math inline">\(A\)</span> 的大小。</p>
+</blockquote>
+<p>例子：一维分类器 <span class="math inline">\(H=\{h_a(x)=1[x\ge
+a]:a\in \R\}\)</span> 的成长函数为 <span
+class="math inline">\(\Pi_H(n)=n+1\)</span>。</p>
+<p>例子：一维区间分类器 <span
+class="math inline">\(H=\{h_{a,b}(x)=1[a\le x\le b]:a\le b\}\)</span>
+的成长函数为 <span
+class="math inline">\(\Pi_H(n)=\frac{n(n+1)}{2}+1\)</span>。</p>
+<p>例子：在二维空间中，一个平行于坐标轴的矩形分类器的 VC-维是 <span
+class="math inline">\(4\)</span>。</p>
+<p>例子：在 <span class="math inline">\(d\)</span>
+维空间中，半超平面分类器的 VC-维是 <span
+class="math inline">\(d+1\)</span>（Radon 分割定理）。</p>
+<p>例子：在实数中，有限集的 VC-维是无穷。</p>
+<p>例子：在二维平面中，凸多边形的 VC-维是无穷（单位圆上任意 <span
+class="math inline">\(n\)</span> 个点的任意子集都是凸多边形）。</p>
+<h5 id="sauer-引理">Sauer 引理</h5>
+<p>由定义可知，当 <span class="math inline">\(n\)</span> 不超过 <span
+class="math inline">\(H\)</span> 的 VC-维时，都有 <span
+class="math inline">\(\Pi_H(n)=2^n\)</span>。那当 <span
+class="math inline">\(n\)</span> 超过 <span
+class="math inline">\(H\)</span> 的
+VC-维后成长函数以怎样的速率增长？Sauer 引理回答了这一问题。</p>
+<blockquote>
+<p><strong>定理（Sauer）</strong>：当 <span
+class="math inline">\(n&gt;d_{VC}\)</span> 时，有如下不等式成立： <span
+class="math display">\[
+\Pi_H(n)\le \sum _{i=0}^d\binom n i\le n^d+1
+\]</span></p>
+</blockquote>
+<p>证明：首先考虑特殊情形，如果集合 <span
+class="math inline">\(A\)</span> 无法被 <span
+class="math inline">\(H\)</span> 表示，则不能表示的向量为所有有 <span
+class="math inline">\(d+1\)</span> 个 <span
+class="math inline">\(0\)</span> 的向量。则只需要计数所有 <span
+class="math inline">\(0\)</span> 的数量不超过 <span
+class="math inline">\(d\)</span>
+的向量，引理显然成立。然后考虑如何将一般情况转化为特殊情况。按以下规则从原可表示集合
+<span class="math inline">\(U\)</span> 构造新集合 <span
+class="math inline">\(U&#39;\)</span>：依次处理每一维 <span
+class="math inline">\(i\)</span>，考虑 <span class="math inline">\(a\in
+U\)</span>，如果 <span class="math inline">\(a_i=0\)</span> 则将 <span
+class="math inline">\(a\)</span> 放入 <span
+class="math inline">\(U&#39;\)</span>；如果 <span
+class="math inline">\(a_i=1\)</span>，令 <span
+class="math inline">\(a&#39;\)</span> 为将 <span
+class="math inline">\(a\)</span> 第 <span
+class="math inline">\(i\)</span> 维变成 <span
+class="math inline">\(0\)</span>。如果 <span
+class="math inline">\(a&#39;\in U\)</span> 则将 <span
+class="math inline">\(a\)</span> 放入 <span
+class="math inline">\(U&#39;\)</span>，否则将 <span
+class="math inline">\(a&#39;\)</span> 放入 <span
+class="math inline">\(U&#39;\)</span>。下面分别证明 <span
+class="math inline">\(U&#39;\)</span> 不会增加 VC 维，以及 <span
+class="math inline">\(|U|\)</span> 最多为 <span
+class="math inline">\(\sum _{i=0}^d \binom n i\)</span>。</p>
+<p>对于第一点，考虑被 <span class="math inline">\(U&#39;\)</span>
+打散的下标集合 <span class="math inline">\(S\)</span>。如果下标 <span
+class="math inline">\(i\notin S\)</span>，则显然无需考虑；如果下标 <span
+class="math inline">\(i\in S\)</span>，令 <span
+class="math inline">\(T=S\setminus\{i\}\)</span>，则对任意 <span
+class="math inline">\(b\in \{0,1\}^{|T|}\)</span> 都存在 <span
+class="math inline">\(a\in U&#39;\)</span> 满足 <span
+class="math inline">\(a\)</span> 投影到 <span
+class="math inline">\(b\)</span> 且 <span
+class="math inline">\(a_i=1\)</span>。由构造规则知必定存在 <span
+class="math inline">\(a\in U\)</span> 且 <span
+class="math inline">\(a&#39;\in U\)</span>。综上 <span
+class="math inline">\(U\)</span> 一定能打散 <span
+class="math inline">\(S\)</span>。即 <span
+class="math inline">\(U&#39;\)</span> 不会增加 VC 维。</p>
+<p>对于第二点，由于 <span class="math inline">\(U&#39;\)</span>
+是下封闭的，因此 <span class="math inline">\(d_{VC}(U&#39;)=\max _{a\in
+U&#39;}||a||\le d_{VC}(U)\)</span>，由特殊情况的计数和 <span
+class="math inline">\(|U&#39;|=|U|\)</span> 知 <span
+class="math inline">\(|U|\le \sum _{i=0}^d\binom n i\)</span>。 #####
+PAC-定理：VC 维版本</p>
+<p>由于泛化误差是由期望定义的，而刻画假设空间的表征能力必须依赖固定大小的数据集，因此我们还需要一步用“同分布的数据集”近似期望的技巧：</p>
+<blockquote>
+<p><strong>定理（Double Sampling Trick）</strong>：令 <span
+class="math inline">\(X_1,\cdots, X_{2n}\)</span>
+是独立同分布的伯努利变量。定义 <span
+class="math inline">\(v_1=\frac1n\sum _{i=1}^n X_i, v_2=\frac 1n\sum
+_{i=n+1}^{2n}X_i\)</span>。则当 <span class="math inline">\(n\)</span>
+足够大时，以下不等式成立： <span class="math display">\[
+\frac12P(|v_1-E(X)|\ge 2\varepsilon)\le P(|v_1-v_2|\ge \varepsilon)\le
+2P(|v_1-E(X)|\ge \frac\varepsilon2)
+\]</span></p>
+</blockquote>
+<p>证明只需要运用 Union Bound 和概率的蕴含即可，在此不表。</p>
+<p>综合以上一整个章节的内容，我们终于得到了一般情况的 PAC
+泛化性定理：</p>
+<blockquote>
+<p><strong>定理（PAC-泛化性，VC 维版本）</strong>：如果一个算法 <span
+class="math inline">\(A\)</span> 对任意的目标概念 <span
+class="math inline">\(c\)</span> 和独立同分布采样的训练集 <span
+class="math inline">\(S\)</span> 都能学习出一个假设 <span
+class="math inline">\(h_S\)</span> 满足 <span class="math inline">\(\hat
+R_S(h_S)=0\)</span>，即训练误差为零，且假设空间的 VC 维为 <span
+class="math inline">\(d\)</span>，则存在绝对常数 <span
+class="math inline">\(C\)</span> 使得对 <span
+class="math inline">\(\varepsilon,\delta&gt;0\)</span>，不等式 <span
+class="math inline">\(P_{S\sim D^m}[R(h_S)\le \varepsilon]\ge
+1-\delta\)</span> 在满足以下条件时成立： <span class="math display">\[
+m\ge \frac C\varepsilon(d\log \frac2\varepsilon+\log\frac2\delta)
+\]</span></p>
+</blockquote>
+<p>证明：先取固定 <span class="math inline">\(2n\)</span> 个样本 <span
+class="math inline">\(T\)</span>，其中前 <span
+class="math inline">\(n\)</span> 个是训练集 <span
+class="math inline">\(S\)</span>，后 <span
+class="math inline">\(n\)</span> 个是辅助集 <span
+class="math inline">\(S&#39;\)</span>。 <span class="math display">\[
+\begin{align}
+P(R(h_S)\ge \varepsilon)&amp;\le 2P(\hat R_{S&#39;}(h_S)\ge
+\frac\varepsilon 2)\\&amp;\le 2P(\exist h, \hat R_{S&#39;}(h)\ge
+\frac\varepsilon 2\and \hat R_S(h)=0)\\&amp;\le 2\Pi_H(n)P(\hat
+R_{S&#39;}(h)\ge \frac\varepsilon 2\and \hat R_S(h)=0)\\&amp;\le
+2n^de^{-\frac18n\varepsilon ^2}
+\end{align}
+\]</span> 第一步使用 Double Sampling Trick，第三步使用 Union
+Bound，最后一步使用无放回抽样的集中不等式。直接推导得到的结果和定理中略有不同，但展开这部分内容实在不太有趣，故略过。</p>
+<h3 id="从线性分类器到-svm">从线性分类器到 SVM</h3>
+<p>导论：本部分将推导从最基础的线性分类器到支持向量机（SVM）的优化问题。具体思路是：先将实际问题抽象成欧式空间的约束求解问题，再利用代数变形转成容易求解的凸优化问题。求解凸优化问题需要两套工具：KKT
+条件刻画了最优解满足的条件，Minimax
+定理通过对偶化降低求解难度。将整套方法从线性可分数据迁移到一般的函数上就得到了
+SVM。</p>
+<h5 id="线性分类问题">线性分类问题</h5>
+<p>标准的线性分类问题定义如下：输入空间为 <span
+class="math inline">\(X\sube \R^d\)</span>，输出空间为 <span
+class="math inline">\(\{\pm 1\}\)</span>，假设空间为线性函数 <span
+class="math inline">\(\{f(x)=sign(w^Tx+b)|w\in \R^d,b\in
+\R\}\)</span>。</p>
+<p>我们首先需要判断数据集是否确实是”线性可分“的：</p>
+<blockquote>
+<p><strong>定义（线性可分）</strong>：我们称数据集线性可分，如果对于所有数据
+<span class="math inline">\((x_i,y_i)\)</span> 都满足 <span
+class="math display">\[
+y_i(w^Tx_i+b)\ge 0
+\]</span></p>
+</blockquote>
+<p>判断这样的 <span class="math inline">\((w,b)\)</span>
+是否存在可以通过形式化如下线性规划问题： <span class="math display">\[
+\begin{align}
+\max_{w,b,t}&amp;\ \ \ t\\
+s.t. &amp;\ \ \ y_i(w^Tx_i+b)\ge t, \forall i\in [n]
+\end{align}
+\]</span> 使用诸如内点法，单纯形法等方法均能给出解。如果最优解 <span
+class="math inline">\(t^*&gt;0\)</span> 则数据集是线性可分的。</p>
+<p>然而这一线性规划是不受限的，因为如果 <span
+class="math inline">\((w,b)\)</span> 给出一个符合要求的 <span
+class="math inline">\(t\)</span>，则 <span
+class="math inline">\((aw,ab)\)</span> 一定给出符合要求的 <span
+class="math inline">\(at\)</span>。因此实际上最优解是 <span
+class="math inline">\(t\to \infty\)</span>，因此我们无法得到想要的 <span
+class="math inline">\((w,b)\)</span>。这时第一种思路是增加约束 <span
+class="math inline">\(||w||=1\)</span>，然而这会导致问题变成非凸的。尽管改成
+<span class="math inline">\(||w||\le 1\)</span>
+确实可以变成凸的并合法求解，但我们暂时不这么做，而是绕一个弯子。</p>
+<p>假设数据线性可分，边缘为 <span
+class="math inline">\(t\)</span>。则我们总可以放缩参数使得边缘为 <span
+class="math inline">\(1\)</span>：让 <span
+class="math inline">\(w&#39;=w/t, b&#39;=b/t\)</span>。则 <span
+class="math inline">\(||w||=1,\max t\)</span> 就变成了 <span
+class="math inline">\(t=1, \min
+||w&#39;||\)</span>。即如下二次规划问题： <span class="math display">\[
+\begin{align}
+\min_{w,b}\ \ \ &amp; \frac12||w||^2\\
+s.t.\ \ \  &amp;y_i(w^Tx_i+b)\ge 1, i\in [n]
+\end{align}
+\]</span> 为了明白如何求解二次规划问题，我们先偏题片刻。</p>
+<h5 id="minimax-定理">Minimax 定理</h5>
+<p>考虑一个两个玩家参与的零和博弈矩阵游戏：Alice 选择一行，Bob
+选择一列，对应的 <span class="math inline">\(M_{ij}\)</span> 是 Alice 给
+Bob 付的钱。</p>
+<p>先考虑确定性选择。如果 Alice 先走，最终会得到 <span
+class="math inline">\(\min_i\max _j M_{ij}\)</span>；如果 Bob
+先走，最终会得到 <span class="math inline">\(\max_j\min_i
+M_{ij}\)</span>。比较这两个量就得到弱对偶定理：</p>
+<blockquote>
+<p><strong>定理（弱对偶）</strong>：对于一个确定性选择的博弈，后走是不劣的。即
+<span class="math display">\[
+\max_j \min_iM_{ij}\le \min _i\max_jM_{ij}
+\]</span></p>
+</blockquote>
+<p>接下来考虑混合策略。假设 Alice 对行的选择是概率向量 <span
+class="math inline">\(p\)</span>，Bob 对列的选择是概率向量 <span
+class="math inline">\(q\)</span>，那么期望的代价就是 <span
+class="math inline">\(p^TMq\)</span>。此时弱对偶定理依然成立。但同时有冯诺依曼强对偶定理：</p>
+<blockquote>
+<p><strong>定理（强对偶）</strong>：对于混合策略的博弈，先走和后走是一样的。即
+<span class="math display">\[
+\max _q\min _pp^TMq=\min_p\max _qp^TMq
+\]</span></p>
+</blockquote>
+<p>Minimax 定理可以被推广到函数的极值点上。</p>
+<blockquote>
+<p><strong>定理（Sion’s Min-max）</strong>：假设 <span
+class="math inline">\(f(x,y)\)</span> 是关于 <span
+class="math inline">\(x\)</span> 的凸函数，关于 <span
+class="math inline">\(y\)</span> 的凹函数，则 <span
+class="math display">\[
+\min_x\max_yf(x,y)=\max_y\min_xf(x,y)
+\]</span></p>
+</blockquote>
+<h5 id="拉格朗日对偶">拉格朗日对偶</h5>
+<p>考虑如下凸优化问题： <span class="math display">\[
+\min_x f(x)\\
+s.t. \ \ \ g_i(x)\le 0,i\in [m]\\
+s.t.\ \ \ h_i(x)=0, i\in [n]
+\]</span> 其中 <span class="math inline">\(f,g_i\)</span>
+是凸函数，<span class="math inline">\(h_i\)</span>
+是线性的。首先引入拉格朗日乘子： <span class="math display">\[
+\min_x\max_{\lambda,\mu}(f(x)+\sum \mu _ih_i(x)+\sum
+_i\lambda_ig_i(x))=\min_x\max_{\lambda,\mu}L(x,\lambda,\mu)
+\]</span> 其中 <span class="math inline">\(\lambda_i\ge
+0\)</span>。这一步是因为如果约束不满足，可以让 <span
+class="math inline">\(\mu_i,\lambda_i\)</span> 取到 <span
+class="math inline">\(\pm\infty\)</span>
+使得中间变成无穷大；只有约束满足的 <span
+class="math inline">\(x\)</span> 才能取到有限的 <span
+class="math inline">\(f(x)\)</span>。</p>
+<p>由 Minimax 定理知上式等价于求解 <span
+class="math inline">\(\max_{\lambda,\mu}\min_xL(x,\lambda,\mu)\)</span>。因此可以对
+<span class="math inline">\(x\)</span> 求偏导得到 <span
+class="math inline">\(x^*=\phi(\lambda,\mu)\)</span>，再带回 <span
+class="math inline">\(\max_{\lambda,\mu}L(\phi(\lambda,\mu),\lambda,\mu)\)</span>
+求解最优解 <span class="math inline">\(\lambda^*, \mu^*\)</span>
+即可。</p>
+<h5 id="kkt-条件">KKT 条件</h5>
+<p>KKT 条件是一般的凸优化问题最优解需要满足的充要条件。一共有四项：</p>
+<ol type="1">
+<li>原问题约束：<span class="math inline">\(h_i(x^*)=0, g_i(x^*)\le
+0\)</span></li>
+<li>对偶约束：<span class="math inline">\(\lambda_i^*\ge0\)</span></li>
+<li>驻点（达到稳态）：<span
+class="math inline">\(\nabla_xL(x,\lambda,\mu)|_{x^*,\lambda^*,\mu^*}=0\)</span></li>
+<li>互补松弛条件：<span
+class="math inline">\(\lambda_i^*g_i(x^*)=0,\forall i\)</span></li>
+</ol>
+<h5 id="支持向量机-svm线性可分数据">支持向量机 SVM：线性可分数据</h5>
+<p>回到线性分类问题。利用 KKT 条件，分别对 <span
+class="math inline">\(w,b\)</span> 求偏导可以得到： <span
+class="math display">\[
+w^*=\sum_{i=1}^n\lambda_i^*y_ix_i\\
+\sum _{i=1}^n\lambda_i^*y_i=0
+\]</span> 这表面最优超平面的法向量 <span
+class="math inline">\(w^*\)</span> 一定是训练数据的线性组合。</p>
+<p>将刚刚两个驻点条件代入拉格朗日函数并展开，就得到了可直接求解的对偶问题：
+<span class="math display">\[
+\begin{align}
+\min _\lambda\ \ \ &amp;-\sum _{i=1}^n\lambda_i+\frac12\sum _i\sum
+\lambda_i\lambda_jy_iy_jx_i^Tx_j\\
+s.t.\ \ \ &amp;\lambda_i\ge 0, \forall i\in [n]\\
+\ \ \ &amp;\sum _{i=1}^n\lambda_iy_i=0
+\end{align}
+\]</span> 再考虑互补松弛条件，即可分两种情况：</p>
+<ol type="1">
+<li>数据不在边缘上，即 <span
+class="math inline">\(y_i((w^*)^Tx_i+b^*)&gt;1\)</span>，则必有 <span
+class="math inline">\(\lambda_i^*=0\)</span>。</li>
+<li>数据在边缘上。这些样本被称为支持向量，记下标集合为 SV。</li>
+</ol>
+<p>带回 KKT
+条件会发现，只有支持向量会决定最优分类超平面，其余样本没有贡献。</p>
+<h5 id="支持向量机非线性可分数据">支持向量机：非线性可分数据</h5>
+<p>当数据不是线性可分时，我们可以引入松弛变量 <span
+class="math inline">\(\varepsilon_i\ge 0\)</span>
+来允许一些错误的分类。优化问题变成： <span class="math display">\[
+\begin{align}
+\min_{w,b,\varepsilon}\ \ &amp;\frac12||w||^2+C\sum
+_{i=1}^n\varepsilon_i\\
+s.t. \ \ &amp;y_i(w^Tx_i+b)\ge 1-\varepsilon_i,\forall i\in [n]\\
+\ \ &amp;\varepsilon_i\ge 0, \forall i\in [n]
+\end{align}
+\]</span>
+重复一遍上面的推导可以得到对偶问题，和线性可分情况的唯一区别是增加了条件
+<span class="math inline">\(0\le \lambda_i\le C\)</span>。</p>
+<p>另一种思路是使用<strong>核函数</strong>。非线性可分数据在经过非线性变换后可能变成线性可分，如
+<span class="math inline">\(\phi(x,y)=x^2+y^2\)</span>
+将二维平面中非线性可分的圆环变成线性可分的距离。而支持向量机中样本的计算只有内积，因此只需要计算核函数
+<span class="math display">\[
+K(x_i,x_j)=\langle\phi(x_i),\phi(x_j)\rangle
+\]</span>
+当然，这里要求核函数能产生对称半正定矩阵，才能保留原问题的凸优化性质。</p>
+<h3 id="提升方法">提升方法</h3>
+<p>PAC-泛化性定理给出了用经验误差替代泛化误差的保证，因此我们的首要任务是让模型拟合上训练数据。”弱学习器“是指在数据集上错误率小于一半的分类器，不妨设错误率为
+<span
+class="math inline">\(\varepsilon\)</span>。假设对任意分布，都能通过学习算法获得一个弱学习器，则我们能通过如下
+AdaBoost 算法构造一个经验误差为 0 的强学习器：</p>
+<blockquote>
+<p><strong>算法（AdaBoost）</strong>：输入一组训练集 <span
+class="math inline">\(S=\{(x_i,y_i)|i\in [n]\}\)</span> 和学习算法 <span
+class="math inline">\(A\)</span>。</p>
+<p>首先令每组数据的权重相同：<span
+class="math inline">\(D_1(i)\leftarrow 1/n,i\in [n]\)</span>。</p>
+<p>for t in range(T)：</p>
+<p>​ 用 <span class="math inline">\(A\)</span> 在样本分布 <span
+class="math inline">\(D_t\)</span> 上学习一个”弱学习器“ <span
+class="math inline">\(h_t\)</span>。</p>
+<p>​ 计算经验误差 <span class="math inline">\(\varepsilon_t=\sum
+_{i=1}^nD_t(i)1[h_t(x_i)\ne y_i]\)</span>。</p>
+<p>​ <span class="math inline">\(\gamma_t\leftarrow
+1-2\varepsilon_t\)</span></p>
+<p>​ <span
+class="math inline">\(\alpha_t=\frac12\ln\frac{1+\gamma_t}{1-\gamma_t}\)</span></p>
+<p>​ <span class="math inline">\(D_{t+1}(i)=\frac{D_t(i)\exp
+(-\alpha_ty_ih_t(x_i))}{Z_t}\)</span>，其中 <span
+class="math inline">\(Z_t=\sum
+_{i=1}^nD_t(i)\exp(-\alpha_ty_ih_t(x_i))\)</span></p>
+<p>输出 <span class="math inline">\(sgn(f(x))\)</span>，其中 <span
+class="math inline">\(f(x)=\sum _{i=1}^T\alpha_th_t(x)\)</span>。</p>
+</blockquote>
+<p>整体思想为：如果样本被当前弱学习器正确分类，则权重降低；否则权重增加。</p>
+<p>接下来的目标是证明迭代轮次足够大时，最终的强学习器经验误差为 0.</p>
+<p>首先我们对 <span class="math inline">\(Z_t\)</span> 和 <span
+class="math inline">\(D_t\)</span> 做一些变形： <span
+class="math display">\[
+\begin{align}
+Z_t&amp;=\sum _{h_t(x_i)=y_i}D_t(i)\exp(-\alpha)+\sum _{h_t(x_i)\ne
+y_i}D_t(i)\exp(\alpha)\\
+&amp;=\exp(-\alpha)(1-\varepsilon_t)+\exp(\alpha)\varepsilon_t\\
+D_{t+1}&amp;=D_1(i)\prod_{k=1}^t\frac{\exp(-\alpha_ky_ih_k(x_i))}{Z_k}\\
+&amp;=\frac1n\frac{\exp (-y_i\sum
+_{k=1}^t\alpha_kh_k(x_i))}{\prod_{k=1}^t Z_k}\\
+&amp;=\frac{\exp(-y_if(x_i))}{n\prod_{k=1}^tZ_k}
+\end{align}
+\]</span> 由于 <span class="math inline">\(D_{t+1}\)</span>
+是概率分布，即 <span class="math inline">\(\sum _{i=1}^n
+D_{t+1}(i)=1\)</span>，因此有 <span class="math display">\[
+\prod_{k=1}^tZ_k=\frac1n\sum_{i=1}^n\exp(-y_if(x_i))
+\]</span> 不妨设 <span class="math inline">\(\gamma_t\ge
+\gamma&gt;0\)</span>。考虑最终的经验误差，可以得到： <span
+class="math display">\[
+\begin{align}
+P(y_if(x_i)&lt;0)&amp;=\frac1n\sum _{i=1}^n1[y_if(x_i)&lt;0]\\
+&amp;\le \frac1n\sum _{i=1}^n\exp(-y_if(x_i))\\
+&amp;=\prod_{k=1}^tZ_k\\
+&amp;=\prod_{k=1}^t(\exp(-\alpha_k)(1-\varepsilon_k)+\exp(\alpha_k)\varepsilon_k)\\
+&amp;=\prod_{k=1}^t2\sqrt{\varepsilon_k(1-\varepsilon_k)}\\
+&amp;=\prod_{k=1}^t\sqrt{1-\gamma_k^2}\\
+&amp;\le (1-\gamma^2)^{t/2}\\
+&amp;\le e^{-\frac12t\gamma^2}
+\end{align}
+\]</span> 因此只需让 <span class="math inline">\(T&gt;\frac{2\log
+n}{\gamma^2}\)</span> 就能保证最终的经验误差为 0。</p>
+<h3 id="聚类问题">聚类问题</h3>
+<h5 id="k-means-聚类">K-Means 聚类</h5>
+<p>聚类问题的目标是，给定 <span class="math inline">\(n\)</span>
+个数据点，将他们划分成 <span class="math inline">\(k\)</span> 类使得
+<span class="math inline">\(\sum _{i=1}^n||x_i-c_i||^2\)</span>
+最小，其中 <span class="math inline">\(c_i\)</span> 是第 <span
+class="math inline">\(i\)</span> 个数据点所属的聚类中心点。经典的
+K-Means 算法操作如下：</p>
+<blockquote>
+<p><strong>算法（K-Means）</strong>：随机选取 <span
+class="math inline">\(k\)</span> 个聚类中心 <span
+class="math inline">\(\{s_1,\cdots,s_k\}\)</span>。</p>
+<p>重复如下过程直到收敛：</p>
+<p>​ 对每个数据点，找到最近的中心 <span
+class="math inline">\(s_i\)</span>，将该数据点分配到 <span
+class="math inline">\(C_i\)</span>。</p>
+<p>​ 重新计算聚类中心：<span class="math inline">\(s_i\leftarrow
+\frac1{|C_i|}\sum _{x\in C_i}x\)</span></p>
+</blockquote>
+<p>很遗憾，K-Means 算法并没有理论保证。</p>
+<h5 id="k-means">K-Means++</h5>
+<p>一种优化算法是改变初始化的方式，从而获得 <span
+class="math inline">\(O(\log k)\)</span>
+的期望近似比。直觉上我们想让初始化的聚类中心尽可能相互远离。具体方法为：</p>
+<p>第一个聚类中心点从数据点中均匀随机选一个。此后先计算每个数据点到已有的聚类中心的最小距离
+<span class="math inline">\(D(x_i)\)</span>，再以 <span
+class="math inline">\(D^2(x_i)\)</span>
+为概率分布随机选下一个聚类中心点。</p>
+<p>根据论文，该初始化可获得 <span class="math inline">\(8(\ln
+k+2)\)</span> 的期望近似比。</p>
+]]></content>
+      <tags>
+        <tag>ML</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>从 0 开始到 PPO</title>
     <url>/2025/05/19/PPO/</url>
     <content><![CDATA[<h3 id="一问题定义与基本概念">一、问题定义与基本概念</h3>
@@ -982,31 +1496,6 @@ K-D 树对我们来说是十分必要的。</p>
       </tags>
   </entry>
   <entry>
-    <title>最小割  学习笔记</title>
-    <url>/2024/08/06/minimum-cut/</url>
-    <content><![CDATA[<h2 id="最小割的概念">最小割的概念</h2>
-<p>使得源点无法到达汇点所需要删除的边集的容量和。</p>
-<h2 id="最小割的求法">最小割的求法</h2>
-<p>根据最小割最大流定理，可用最大流算法求出最小割的值。</p>
-<p>在残余网络中，从源点出发DFS，凡是能通过剩余流量大于0的边到达的点属于S集合，其余点属于T集合，则S集合到T集合之间的边就是组成最小割的边集。</p>
-<h2 id="最小割的应用">最小割的应用</h2>
-<p>最小割是一种选择，因此可以解决一些最大收益/最小开销类的选择方法。</p>
-<p>如：<a href="https://www.luogu.com.cn/problem/P1361">P1361</a></p>
-<p>当然，难点依然是网络流的建图。</p>
-<h2 id="扩展最大权闭合子图">扩展：最大权闭合子图</h2>
-<h3 id="定义">定义</h3>
-<p>若从一个图中选择一个子图，使得每个点的后继都在子图中，则该子图是一个闭合子图。</p>
-<p>最大权闭合子图即<strong>点权</strong>和最大的一个闭合子图。</p>
-<h3 id="求法">求法</h3>
-<p>从源点向所有正点连容量为该正点权值的边，从所有负点向汇点连容量为该负点权值绝对值的边，将图中其他边的容量设为INF，跑最小割。不难证明，所有正点的权值和减去最小割即是最大权闭合子图的权值和。</p>
-<h3 id="例题">例题</h3>
-<p>比如：<a href="https://www.luogu.com.cn/problem/P4174">P4174</a></p>
-]]></content>
-      <tags>
-        <tag>知识点</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>莫比乌斯反演  学习笔记</title>
     <url>/2024/08/06/mobius_inversion/</url>
     <content><![CDATA[<p>注：以下内容源自各种各样的资料，不保证正确性，仅供参考。</p>
@@ -1059,6 +1548,31 @@ class="math inline">\(g(n)=\sum_{n|d}\mu(\frac{d}{n})f(d)\)</span></p></li>
 </ul>
 <h3 id="应用">应用</h3>
 <p>莫反常常与数论分块+前缀和结合，加速运算。</p>
+]]></content>
+      <tags>
+        <tag>知识点</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>最小割  学习笔记</title>
+    <url>/2024/08/06/minimum-cut/</url>
+    <content><![CDATA[<h2 id="最小割的概念">最小割的概念</h2>
+<p>使得源点无法到达汇点所需要删除的边集的容量和。</p>
+<h2 id="最小割的求法">最小割的求法</h2>
+<p>根据最小割最大流定理，可用最大流算法求出最小割的值。</p>
+<p>在残余网络中，从源点出发DFS，凡是能通过剩余流量大于0的边到达的点属于S集合，其余点属于T集合，则S集合到T集合之间的边就是组成最小割的边集。</p>
+<h2 id="最小割的应用">最小割的应用</h2>
+<p>最小割是一种选择，因此可以解决一些最大收益/最小开销类的选择方法。</p>
+<p>如：<a href="https://www.luogu.com.cn/problem/P1361">P1361</a></p>
+<p>当然，难点依然是网络流的建图。</p>
+<h2 id="扩展最大权闭合子图">扩展：最大权闭合子图</h2>
+<h3 id="定义">定义</h3>
+<p>若从一个图中选择一个子图，使得每个点的后继都在子图中，则该子图是一个闭合子图。</p>
+<p>最大权闭合子图即<strong>点权</strong>和最大的一个闭合子图。</p>
+<h3 id="求法">求法</h3>
+<p>从源点向所有正点连容量为该正点权值的边，从所有负点向汇点连容量为该负点权值绝对值的边，将图中其他边的容量设为INF，跑最小割。不难证明，所有正点的权值和减去最小割即是最大权闭合子图的权值和。</p>
+<h3 id="例题">例题</h3>
+<p>比如：<a href="https://www.luogu.com.cn/problem/P4174">P4174</a></p>
 ]]></content>
       <tags>
         <tag>知识点</tag>
@@ -2294,6 +2808,37 @@ class="math inline">\(0,1\)</span> 的问题。</p>
       </tags>
   </entry>
   <entry>
+    <title>CSP-S2021  廊桥分配  题解</title>
+    <url>/2024/08/06/CSP-S2021-T1-solution/</url>
+    <content><![CDATA[<h3 id="题意">题意</h3>
+<p>有 <span class="math inline">\(n\)</span> 个廊桥，要分成两组。</p>
+<p>有两组飞机，如果该组有空廊桥就停靠廊桥，否则不管。</p>
+<p>求廊桥分配给两组后能停靠廊桥的飞机的最大数目。</p>
+<h3 id="分析">分析</h3>
+<p>首先对飞机按到达顺序排序。</p>
+<p>我们先不考虑廊桥的数目，只考虑分配的问题。</p>
+<p>显然有以下的贪心：</p>
+<ul>
+<li><p>如果之前的廊桥有空闲的，那么找到编号最小的廊桥，将这架飞机安排过去；</p></li>
+<li><p>否则新开一个廊桥，将这架飞机分配给他。</p></li>
+</ul>
+<p>找到每个飞机分配的廊桥后，我们开个桶计算每个廊桥分配了多少架飞机，再前缀和一下就能知道分配
+<span class="math inline">\(i\)</span> 个廊桥最多能停靠多少架飞机。</p>
+<p>最后把两个区的答案匹配起来取 Max 即可。</p>
+<p>那么我们的问题就转变为了对于每一个飞机，如何快速求得他应该分配给哪个廊桥。显然需要数据结构维护。</p>
+<p>提供两种思路：</p>
+<ul>
+<li><p>我们把每架安排好的飞机按离开顺序放进小根堆里，同时再开一个小根堆记录空闲的廊桥。对于当前枚举到的这架飞机，我们先把已经离开的飞机弹出小根堆，同时更新空闲的廊桥；最后把空闲廊桥的堆顶分配给这架飞机。</p></li>
+<li><p>我们按照廊桥建线段树，每个位置表示该区间最早离开的时间。对于每架飞机，如果左区间的最小值小于该飞机到达的时间就走左区间，否则走右区间，到达叶子直接更新答案即可。</p></li>
+</ul>
+]]></content>
+      <tags>
+        <tag>题解</tag>
+        <tag>数据结构</tag>
+        <tag>CSP-S</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>CSS 技能测试：一个漂亮的盒子</title>
     <url>/2024/08/06/CSS_test_cool_box/</url>
     <content><![CDATA[<p><a
@@ -2324,34 +2869,40 @@ href="https://developer.mozilla.org/zh-CN/docs/Learn/CSS/Building_blocks/A_cool_
       </tags>
   </entry>
   <entry>
-    <title>CSP-S2021  廊桥分配  题解</title>
-    <url>/2024/08/06/CSP-S2021-T1-solution/</url>
-    <content><![CDATA[<h3 id="题意">题意</h3>
-<p>有 <span class="math inline">\(n\)</span> 个廊桥，要分成两组。</p>
-<p>有两组飞机，如果该组有空廊桥就停靠廊桥，否则不管。</p>
-<p>求廊桥分配给两组后能停靠廊桥的飞机的最大数目。</p>
-<h3 id="分析">分析</h3>
-<p>首先对飞机按到达顺序排序。</p>
-<p>我们先不考虑廊桥的数目，只考虑分配的问题。</p>
-<p>显然有以下的贪心：</p>
+    <title>CSS 技能测试：背景与边框</title>
+    <url>/2024/08/06/CSS_test_backgrounds_and_borders/</url>
+    <content><![CDATA[<p><a
+href="https://developer.mozilla.org/zh-CN/docs/Learn/CSS/Building_blocks/Test_your_skills_backgrounds_and_borders">题目链接</a></p>
+<h3 id="任务一">任务一</h3>
+<p>题目要求：</p>
 <ul>
-<li><p>如果之前的廊桥有空闲的，那么找到编号最小的廊桥，将这架飞机安排过去；</p></li>
-<li><p>否则新开一个廊桥，将这架飞机分配给他。</p></li>
+<li>令这个盒子的边框宽度为 5px，且为黑色实心（solid）的，圆角半径为
+10px。</li>
+<li>添加背景图片（使用 <code>balloons.jpg</code>
+URL），调整它的大小，令其覆盖整个盒子。</li>
+<li>给予 <code>&lt;h2&gt;</code>
+一个半透明的黑色背景颜色，并使文本为白色。</li>
 </ul>
-<p>找到每个飞机分配的廊桥后，我们开个桶计算每个廊桥分配了多少架飞机，再前缀和一下就能知道分配
-<span class="math inline">\(i\)</span> 个廊桥最多能停靠多少架飞机。</p>
-<p>最后把两个区的答案匹配起来取 Max 即可。</p>
-<p>那么我们的问题就转变为了对于每一个飞机，如何快速求得他应该分配给哪个廊桥。显然需要数据结构维护。</p>
-<p>提供两种思路：</p>
+<p>HTML 代码：</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">div</span> <span class="attr">class</span>=<span class="string">&quot;box&quot;</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">h2</span>&gt;</span>Backgrounds &amp; Borders<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<p>CSS 代码：</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.box</span> &#123;</span><br><span class="line">  <span class="attribute">border</span>: <span class="number">5px</span> solid black;</span><br><span class="line">  <span class="attribute">border-radius</span>: <span class="number">10px</span>;</span><br><span class="line">  <span class="attribute">background-image</span>:<span class="built_in">url</span>(<span class="string">balloons.jpg</span>);</span><br><span class="line">  <span class="attribute">background-size</span>: cover;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-tag">h2</span> &#123;</span><br><span class="line">  <span class="attribute">color</span>: <span class="number">#fff</span>;</span><br><span class="line">  <span class="attribute">background-color</span>: <span class="built_in">rgb</span>(<span class="number">0</span> <span class="number">0</span> <span class="number">0</span>/<span class="number">50%</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="任务二">任务二</h3>
+<p>题目要求：</p>
 <ul>
-<li><p>我们把每架安排好的飞机按离开顺序放进小根堆里，同时再开一个小根堆记录空闲的廊桥。对于当前枚举到的这架飞机，我们先把已经离开的飞机弹出小根堆，同时更新空闲的廊桥；最后把空闲廊桥的堆顶分配给这架飞机。</p></li>
-<li><p>我们按照廊桥建线段树，每个位置表示该区间最早离开的时间。对于每架飞机，如果左区间的最小值小于该飞机到达的时间就走左区间，否则走右区间，到达叶子直接更新答案即可。</p></li>
+<li>给这个盒子加一个 5px 的淡蓝色（lightblue）边框，设定左上角圆角半径为
+20px，右下角圆角半径为 40px。</li>
+<li>标题使用 <code>star.png</code>
+图像作为背景图像，左边是一颗居中的星星，右边是重复的星星图案。</li>
+<li>确保标题文本不覆盖图像，并且居中——你将需要使用在以前的课程中学到的技术来实现这一点。</li>
 </ul>
+<p>HTML 代码：</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">div</span> <span class="attr">class</span>=<span class="string">&quot;box&quot;</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">h2</span>&gt;</span>Backgrounds &amp; Borders<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<p>CSS 代码：</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.box</span> &#123;</span><br><span class="line">  <span class="attribute">border</span>: <span class="number">5px</span> solid lightblue;</span><br><span class="line">  <span class="attribute">border-radius</span>: <span class="number">20px</span> <span class="number">0</span> <span class="number">40px</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-tag">h2</span> &#123;</span><br><span class="line">  <span class="attribute">background-image</span>: <span class="built_in">url</span>(<span class="string">star.png</span>),<span class="built_in">url</span>(<span class="string">star.png</span>);</span><br><span class="line">  <span class="attribute">background-position</span>: left,right;</span><br><span class="line">  <span class="attribute">background-repeat</span>: no-repeat,repeat-y;</span><br><span class="line">  <span class="attribute">text-align</span>: center;</span><br><span class="line">  <span class="attribute">padding</span>: <span class="number">0</span> <span class="number">15%</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 ]]></content>
       <tags>
-        <tag>题解</tag>
-        <tag>数据结构</tag>
-        <tag>CSP-S</tag>
+        <tag>CSS</tag>
       </tags>
   </entry>
   <entry>
@@ -2438,43 +2989,6 @@ padding 值，让它和 <code>&lt;h2&gt;</code>
 <figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span> <span class="attr">lang</span>=<span class="string">&quot;en-US&quot;</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">meta</span> <span class="attr">charset</span>=<span class="string">&quot;utf-8&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">meta</span> <span class="attr">name</span>=<span class="string">&quot;viewport&quot;</span> <span class="attr">content</span>=<span class="string">&quot;width=device-width&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>Fundamental CSS comprehension<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">link</span> <span class="attr">rel</span>=<span class="string">&quot;stylesheet&quot;</span> <span class="attr">href</span>=<span class="string">&quot;styles.css&quot;</span> /&gt;</span></span><br><span class="line">  <span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line"></span><br><span class="line">  <span class="tag">&lt;<span class="name">section</span> <span class="attr">class</span>=<span class="string">&quot;card&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">header</span>&gt;</span></span><br><span class="line">      <span class="tag">&lt;<span class="name">h2</span>&gt;</span>Chris Mills<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">header</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">article</span>&gt;</span></span><br><span class="line">      <span class="tag">&lt;<span class="name">img</span> <span class="attr">src</span>=<span class="string">&quot;chris.jpg&quot;</span> <span class="attr">alt</span>=<span class="string">&quot;A picture of Chris - a man with glasses, a beard, and a silly wooly hat&quot;</span>&gt;</span></span><br><span class="line">      <span class="tag">&lt;<span class="name">p</span>&gt;</span>50 My Street<span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">         The Town<span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">         Gray Peach<span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">         UK<span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">         ZO50 1MU<span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">strong</span>&gt;</span>Tel<span class="tag">&lt;/<span class="name">strong</span>&gt;</span>: 01234 567 890<span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">strong</span>&gt;</span>Mail<span class="tag">&lt;/<span class="name">strong</span>&gt;</span>: chris@nothere.com<span class="tag">&lt;/<span class="name">p</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">article</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">footer</span>&gt;</span></span><br><span class="line">      <span class="tag">&lt;<span class="name">p</span>&gt;</span>Editing, writing, and web development services<span class="tag">&lt;/<span class="name">p</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">footer</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;/<span class="name">section</span>&gt;</span></span><br><span class="line"></span><br><span class="line">  <span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure>
 <p>CSS 代码：</p>
 <figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="comment">/* General Styles */</span></span><br><span class="line"><span class="selector-tag">body</span> &#123;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line">  </span><br><span class="line"><span class="selector-tag">html</span> &#123;</span><br><span class="line">    <span class="attribute">font-family</span>: <span class="string">&#x27;Helvetica neue&#x27;</span>, Arial, <span class="string">&#x27;sans serif&#x27;</span>;</span><br><span class="line">    <span class="attribute">font-size</span>: <span class="number">10px</span>;</span><br><span class="line">    <span class="attribute">background-color</span>: <span class="number">#ccc</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* Card Styles */</span></span><br><span class="line"><span class="selector-class">.card</span> &#123;</span><br><span class="line">    <span class="attribute">width</span>: <span class="number">35em</span>;</span><br><span class="line">    <span class="attribute">height</span>: <span class="number">22em</span>;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">5em</span> auto;</span><br><span class="line">    <span class="attribute">background-color</span>: red;</span><br><span class="line">    <span class="attribute">border</span>: <span class="number">0.2em</span> solid black;</span><br><span class="line">    <span class="attribute">border-radius</span>: <span class="number">1.5em</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">/* Header and Footer */</span></span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">header</span> &#123;</span><br><span class="line">    <span class="attribute">background-image</span>: <span class="built_in">linear-gradient</span>(to bottom,<span class="built_in">rgba</span>(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.1</span>), <span class="built_in">rgba</span>(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>));</span><br><span class="line">    <span class="attribute">border-radius</span>: <span class="number">1.5em</span> <span class="number">1.5em</span> <span class="number">0</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">footer</span> &#123;</span><br><span class="line">    <span class="attribute">background-image</span>: <span class="built_in">linear-gradient</span>(to bottom,<span class="built_in">rgba</span>(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>), <span class="built_in">rgba</span>(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.1</span>));</span><br><span class="line">    <span class="attribute">border-radius</span>: <span class="number">0</span> <span class="number">0</span> <span class="number">1.5em</span> <span class="number">1.5em</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">header</span>,<span class="selector-class">.card</span> <span class="selector-tag">footer</span> &#123;</span><br><span class="line">    <span class="attribute">height</span>: <span class="number">3em</span>;</span><br><span class="line">    <span class="attribute">padding</span>: <span class="number">1em</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">/* Card Details */</span></span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">article</span> <span class="selector-tag">img</span> &#123;</span><br><span class="line">    <span class="attribute">max-height</span>: <span class="number">100%</span>;</span><br><span class="line">    <span class="attribute">float</span>: right;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">h2</span>, <span class="selector-class">.card</span> <span class="selector-tag">p</span> &#123;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">article</span> &#123;</span><br><span class="line">    <span class="attribute">height</span>: <span class="number">12em</span>;</span><br><span class="line">    <span class="attribute">background-color</span>: <span class="built_in">rgb</span>(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.3</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">h2</span> &#123;</span><br><span class="line">    <span class="attribute">font-size</span>: <span class="number">2em</span>;</span><br><span class="line">    <span class="attribute">line-height</span>: <span class="number">1.5em</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">footer</span> <span class="selector-tag">p</span> &#123;</span><br><span class="line">    <span class="attribute">font-size</span>: <span class="number">1.5em</span>;</span><br><span class="line">    <span class="attribute">line-height</span>: <span class="number">2em</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.card</span> <span class="selector-tag">article</span> <span class="selector-tag">p</span> &#123;</span><br><span class="line">    <span class="attribute">padding</span>: <span class="number">1em</span>;</span><br><span class="line">    <span class="attribute">color</span>: white;</span><br><span class="line">    <span class="attribute">line-height</span>: <span class="number">1.4em</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-]]></content>
-      <tags>
-        <tag>CSS</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>CSS 技能测试：背景与边框</title>
-    <url>/2024/08/06/CSS_test_backgrounds_and_borders/</url>
-    <content><![CDATA[<p><a
-href="https://developer.mozilla.org/zh-CN/docs/Learn/CSS/Building_blocks/Test_your_skills_backgrounds_and_borders">题目链接</a></p>
-<h3 id="任务一">任务一</h3>
-<p>题目要求：</p>
-<ul>
-<li>令这个盒子的边框宽度为 5px，且为黑色实心（solid）的，圆角半径为
-10px。</li>
-<li>添加背景图片（使用 <code>balloons.jpg</code>
-URL），调整它的大小，令其覆盖整个盒子。</li>
-<li>给予 <code>&lt;h2&gt;</code>
-一个半透明的黑色背景颜色，并使文本为白色。</li>
-</ul>
-<p>HTML 代码：</p>
-<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">div</span> <span class="attr">class</span>=<span class="string">&quot;box&quot;</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">h2</span>&gt;</span>Backgrounds &amp; Borders<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>CSS 代码：</p>
-<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.box</span> &#123;</span><br><span class="line">  <span class="attribute">border</span>: <span class="number">5px</span> solid black;</span><br><span class="line">  <span class="attribute">border-radius</span>: <span class="number">10px</span>;</span><br><span class="line">  <span class="attribute">background-image</span>:<span class="built_in">url</span>(<span class="string">balloons.jpg</span>);</span><br><span class="line">  <span class="attribute">background-size</span>: cover;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-tag">h2</span> &#123;</span><br><span class="line">  <span class="attribute">color</span>: <span class="number">#fff</span>;</span><br><span class="line">  <span class="attribute">background-color</span>: <span class="built_in">rgb</span>(<span class="number">0</span> <span class="number">0</span> <span class="number">0</span>/<span class="number">50%</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h3 id="任务二">任务二</h3>
-<p>题目要求：</p>
-<ul>
-<li>给这个盒子加一个 5px 的淡蓝色（lightblue）边框，设定左上角圆角半径为
-20px，右下角圆角半径为 40px。</li>
-<li>标题使用 <code>star.png</code>
-图像作为背景图像，左边是一颗居中的星星，右边是重复的星星图案。</li>
-<li>确保标题文本不覆盖图像，并且居中——你将需要使用在以前的课程中学到的技术来实现这一点。</li>
-</ul>
-<p>HTML 代码：</p>
-<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">div</span> <span class="attr">class</span>=<span class="string">&quot;box&quot;</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">h2</span>&gt;</span>Backgrounds &amp; Borders<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>CSS 代码：</p>
-<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.box</span> &#123;</span><br><span class="line">  <span class="attribute">border</span>: <span class="number">5px</span> solid lightblue;</span><br><span class="line">  <span class="attribute">border-radius</span>: <span class="number">20px</span> <span class="number">0</span> <span class="number">40px</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-tag">h2</span> &#123;</span><br><span class="line">  <span class="attribute">background-image</span>: <span class="built_in">url</span>(<span class="string">star.png</span>),<span class="built_in">url</span>(<span class="string">star.png</span>);</span><br><span class="line">  <span class="attribute">background-position</span>: left,right;</span><br><span class="line">  <span class="attribute">background-repeat</span>: no-repeat,repeat-y;</span><br><span class="line">  <span class="attribute">text-align</span>: center;</span><br><span class="line">  <span class="attribute">padding</span>: <span class="number">0</span> <span class="number">15%</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 ]]></content>
       <tags>
         <tag>CSS</tag>
