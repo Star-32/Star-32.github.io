@@ -29,7 +29,7 @@
 <meta property="og:description" content="机器学习课程笔记">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-09-12T08:39:23.830Z">
-<meta property="article:modified_time" content="2026-12-20T03:46:49.418Z">
+<meta property="article:modified_time" content="2026-12-23T12:22:03.547Z">
 <meta property="article:author" content="Star32">
 <meta property="article:tag" content="ML">
 <meta name="twitter:card" content="summary">
@@ -141,7 +141,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%86%E4%B8%AD%E4%B8%8D%E7%AD%89%E5%BC%8F"><span class="nav-number">1.</span> <span class="nav-text">集中不等式</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%83%85%E5%86%B5%E4%B8%80%E7%8B%AC%E7%AB%8B%E5%90%8C%E5%88%86%E5%B8%83%E7%9A%84%E4%BC%AF%E5%8A%AA%E5%88%A9%E5%8F%98%E9%87%8F"><span class="nav-number">1.0.1.</span> <span class="nav-text">情况一：独立同分布的伯努利变量</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%83%85%E5%86%B5%E4%BA%8C%E7%8B%AC%E7%AB%8B%E5%90%8C%E5%88%86%E5%B8%83%E7%9A%84%E6%9C%89%E7%95%8C%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F"><span class="nav-number">1.0.2.</span> <span class="nav-text">情况二：独立同分布的有界随机变量</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%83%85%E5%86%B5%E4%B8%89%E7%8B%AC%E7%AB%8B%E9%9D%9E%E5%90%8C%E6%9C%89%E7%95%8C%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F"><span class="nav-number">1.0.3.</span> <span class="nav-text">情况三：独立非同有界随机变量</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%83%85%E5%86%B5%E5%9B%9B%E6%97%A0%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7"><span class="nav-number">1.0.4.</span> <span class="nav-text">情况四：无放回抽样</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#pac-%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6"><span class="nav-number">2.</span> <span class="nav-text">PAC 学习框架</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#pac-%E5%AE%9A%E7%90%86%E6%9C%89%E9%99%90%E5%81%87%E8%AE%BE%E9%9B%86"><span class="nav-number">2.0.1.</span> <span class="nav-text">PAC-定理：有限假设集</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%88%90%E9%95%BF%E5%87%BD%E6%95%B0%E4%B8%8E-vc-%E7%BB%B4"><span class="nav-number">2.0.2.</span> <span class="nav-text">成长函数与 VC-维</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#sauer-%E5%BC%95%E7%90%86"><span class="nav-number">2.0.3.</span> <span class="nav-text">Sauer 引理</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E7%BA%BF%E6%80%A7%E5%88%86%E7%B1%BB%E5%99%A8%E5%88%B0-svm"><span class="nav-number">3.</span> <span class="nav-text">从线性分类器到 SVM</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E5%88%86%E7%B1%BB%E9%97%AE%E9%A2%98"><span class="nav-number">3.0.1.</span> <span class="nav-text">线性分类问题</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#minimax-%E5%AE%9A%E7%90%86"><span class="nav-number">3.0.2.</span> <span class="nav-text">Minimax 定理</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%8B%89%E6%A0%BC%E6%9C%97%E6%97%A5%E5%AF%B9%E5%81%B6"><span class="nav-number">3.0.3.</span> <span class="nav-text">拉格朗日对偶</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#kkt-%E6%9D%A1%E4%BB%B6"><span class="nav-number">3.0.4.</span> <span class="nav-text">KKT 条件</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA-svm%E7%BA%BF%E6%80%A7%E5%8F%AF%E5%88%86%E6%95%B0%E6%8D%AE"><span class="nav-number">3.0.5.</span> <span class="nav-text">支持向量机 SVM：线性可分数据</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%E9%9D%9E%E7%BA%BF%E6%80%A7%E5%8F%AF%E5%88%86%E6%95%B0%E6%8D%AE"><span class="nav-number">3.0.6.</span> <span class="nav-text">支持向量机：非线性可分数据</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8F%90%E5%8D%87%E6%96%B9%E6%B3%95"><span class="nav-number">4.</span> <span class="nav-text">提升方法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%81%9A%E7%B1%BB%E9%97%AE%E9%A2%98"><span class="nav-number">5.</span> <span class="nav-text">聚类问题</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#k-means-%E8%81%9A%E7%B1%BB"><span class="nav-number">5.0.1.</span> <span class="nav-text">K-Means 聚类</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#k-means"><span class="nav-number">5.0.2.</span> <span class="nav-text">K-Means++</span></a></li></ol></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%86%E4%B8%AD%E4%B8%8D%E7%AD%89%E5%BC%8F"><span class="nav-number">1.</span> <span class="nav-text">集中不等式</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%83%85%E5%86%B5%E4%B8%80%E7%8B%AC%E7%AB%8B%E5%90%8C%E5%88%86%E5%B8%83%E7%9A%84%E4%BC%AF%E5%8A%AA%E5%88%A9%E5%8F%98%E9%87%8F"><span class="nav-number">1.0.1.</span> <span class="nav-text">情况一：独立同分布的伯努利变量</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%83%85%E5%86%B5%E4%BA%8C%E7%8B%AC%E7%AB%8B%E5%90%8C%E5%88%86%E5%B8%83%E7%9A%84%E6%9C%89%E7%95%8C%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F"><span class="nav-number">1.0.2.</span> <span class="nav-text">情况二：独立同分布的有界随机变量</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%83%85%E5%86%B5%E4%B8%89%E7%8B%AC%E7%AB%8B%E9%9D%9E%E5%90%8C%E6%9C%89%E7%95%8C%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F"><span class="nav-number">1.0.3.</span> <span class="nav-text">情况三：独立非同有界随机变量</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%83%85%E5%86%B5%E5%9B%9B%E6%97%A0%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7"><span class="nav-number">1.0.4.</span> <span class="nav-text">情况四：无放回抽样</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#pac-%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6"><span class="nav-number">2.</span> <span class="nav-text">PAC 学习框架</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#pac-%E5%AE%9A%E7%90%86%E6%9C%89%E9%99%90%E5%81%87%E8%AE%BE%E9%9B%86"><span class="nav-number">2.0.1.</span> <span class="nav-text">PAC-定理：有限假设集</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%88%90%E9%95%BF%E5%87%BD%E6%95%B0%E4%B8%8E-vc-%E7%BB%B4"><span class="nav-number">2.0.2.</span> <span class="nav-text">成长函数与 VC-维</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#sauer-%E5%BC%95%E7%90%86"><span class="nav-number">2.0.3.</span> <span class="nav-text">Sauer 引理</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#pac-%E5%AE%9A%E7%90%86vc-%E7%BB%B4%E7%89%88%E6%9C%AC"><span class="nav-number">2.0.4.</span> <span class="nav-text">PAC-定理：VC 维版本</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E7%BA%BF%E6%80%A7%E5%88%86%E7%B1%BB%E5%99%A8%E5%88%B0-svm"><span class="nav-number">3.</span> <span class="nav-text">从线性分类器到 SVM</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E5%88%86%E7%B1%BB%E9%97%AE%E9%A2%98"><span class="nav-number">3.0.1.</span> <span class="nav-text">线性分类问题</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#minimax-%E5%AE%9A%E7%90%86"><span class="nav-number">3.0.2.</span> <span class="nav-text">Minimax 定理</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%8B%89%E6%A0%BC%E6%9C%97%E6%97%A5%E5%AF%B9%E5%81%B6"><span class="nav-number">3.0.3.</span> <span class="nav-text">拉格朗日对偶</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#kkt-%E6%9D%A1%E4%BB%B6"><span class="nav-number">3.0.4.</span> <span class="nav-text">KKT 条件</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA-svm%E7%BA%BF%E6%80%A7%E5%8F%AF%E5%88%86%E6%95%B0%E6%8D%AE"><span class="nav-number">3.0.5.</span> <span class="nav-text">支持向量机 SVM：线性可分数据</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%E9%9D%9E%E7%BA%BF%E6%80%A7%E5%8F%AF%E5%88%86%E6%95%B0%E6%8D%AE"><span class="nav-number">3.0.6.</span> <span class="nav-text">支持向量机：非线性可分数据</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8F%90%E5%8D%87%E6%96%B9%E6%B3%95"><span class="nav-number">4.</span> <span class="nav-text">提升方法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%81%9A%E7%B1%BB%E9%97%AE%E9%A2%98"><span class="nav-number">5.</span> <span class="nav-text">聚类问题</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#k-means-%E8%81%9A%E7%B1%BB"><span class="nav-number">5.0.1.</span> <span class="nav-text">K-Means 聚类</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#k-means"><span class="nav-number">5.0.2.</span> <span class="nav-text">K-Means++</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0"><span class="nav-number">6.</span> <span class="nav-text">强化学习</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="nav-number">6.0.1.</span> <span class="nav-text">基本概念</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92dp"><span class="nav-number">6.0.2.</span> <span class="nav-text">动态规划（DP）</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E8%92%99%E7%89%B9%E5%8D%A1%E6%B4%9B%E4%BC%B0%E8%AE%A1mc"><span class="nav-number">6.0.3.</span> <span class="nav-text">蒙特卡洛估计（MC）</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E6%97%B6%E5%BA%8F%E5%B7%AE%E5%88%86%E5%AD%A6%E4%B9%A0td"><span class="nav-number">6.0.4.</span> <span class="nav-text">时序差分学习（TD）</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%9F%BA%E4%BA%8E%E4%BB%B7%E5%80%BC%E7%9A%84%E6%B7%B1%E5%BA%A6%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0dqn"><span class="nav-number">6.0.5.</span> <span class="nav-text">基于价值的深度强化学习（DQN）</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%AD%96%E7%95%A5%E6%A2%AF%E5%BA%A6"><span class="nav-number">6.0.6.</span> <span class="nav-text">策略梯度</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#trpo-%E7%AE%97%E6%B3%95"><span class="nav-number">6.0.7.</span> <span class="nav-text">TRPO 算法</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#ppo-%E7%AE%97%E6%B3%95"><span class="nav-number">6.0.8.</span> <span class="nav-text">PPO 算法</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -245,7 +245,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-20 11:46:49" itemprop="dateModified" datetime="2026-12-20T11:46:49+08:00">2026-12-20</time>
+      <time title="修改时间：2026-12-23 20:22:03" itemprop="dateModified" datetime="2026-12-23T20:22:03+08:00">2026-12-23</time>
     </span>
 
   
@@ -463,8 +463,8 @@ class="math inline">\(U&#39;\)</span> 不会增加 VC 维。</p>
 是下封闭的，因此 <span class="math inline">\(d_{VC}(U&#39;)=\max _{a\in
 U&#39;}||a||\le d_{VC}(U)\)</span>，由特殊情况的计数和 <span
 class="math inline">\(|U&#39;|=|U|\)</span> 知 <span
-class="math inline">\(|U|\le \sum _{i=0}^d\binom n i\)</span>。 #####
-PAC-定理：VC 维版本</p>
+class="math inline">\(|U|\le \sum _{i=0}^d\binom n i\)</span>。</p>
+<h5 id="pac-定理vc-维版本">PAC-定理：VC 维版本</h5>
 <p>由于泛化误差是由期望定义的，而刻画假设空间的表征能力必须依赖固定大小的数据集，因此我们还需要一步用“同分布的数据集”近似期望的技巧：</p>
 <blockquote>
 <p><strong>定理（Double Sampling Trick）</strong>：令 <span
@@ -764,6 +764,254 @@ class="math inline">\(D^2(x_i)\)</span>
 为概率分布随机选下一个聚类中心点。</p>
 <p>根据论文，该初始化可获得 <span class="math inline">\(8(\ln
 k+2)\)</span> 的期望近似比。</p>
+<h3 id="强化学习">强化学习</h3>
+<h5 id="基本概念">基本概念</h5>
+<p>状态 state <span class="math inline">\(S_t\)</span>：agent
+观察到的当前环境状态</p>
+<p>行为 action <span class="math inline">\(A_t\)</span>：agent
+决定执行的当前一步操作</p>
+<p>奖励 reward <span class="math inline">\(R_t\)</span>：agent
+从环境中获得的反馈</p>
+<p>马尔可夫性：agent
+和环境都是无记忆（行为只和当前状态相关，奖励只和当前状态和行为相关）。</p>
+<p>策略 policy <span
+class="math inline">\(\pi\)</span>：决定当前状态采取什么行为的算法</p>
+<p>强化学习有以下几种挑战：平衡“探索”与“利用”，奖励的分配（之前哪一步决策最关键），采样的复杂度，奖励函数与真实目标之间的差异。</p>
+<p>考虑衰减因子 <span
+class="math inline">\(\gamma\)</span>，总回报定义为 <span
+class="math inline">\(G_t=\sum _{k=0}^\infty \gamma^k
+R_{t+k+1}\)</span>。</p>
+<p>强化学习的目标是期望 <span class="math inline">\(J(\pi)=E_{\tau\sim
+\pi}[G_0]\)</span>，我们希望最大化这个目标，即 <span
+class="math display">\[
+\pi^*=\arg\max_\pi J(\pi)
+\]</span></p>
+<blockquote>
+<p><strong>定义（状态价值函数 <span
+class="math inline">\(v_\pi\)</span>）</strong>：表示从当前状态 <span
+class="math inline">\(s\)</span> 采用策略 <span
+class="math inline">\(\pi\)</span> 获得的期望回报，定义式为 <span
+class="math display">\[
+v_\pi(s)=E_{\pi}[G_t|S_t=s]
+\]</span></p>
+</blockquote>
+<blockquote>
+<p><strong>定义（行为价值函数 <span
+class="math inline">\(q_\pi\)</span>）</strong>：表示从当前状态 <span
+class="math inline">\(s\)</span> 采取行为 <span
+class="math inline">\(a\)</span> 之后采用策略 <span
+class="math inline">\(\pi\)</span> 获得的期望回报，定义式为 <span
+class="math display">\[
+q_\pi(s,a)=E_\pi[G_t|S_t=s, A_t=a]
+\]</span></p>
+</blockquote>
+<p>二者可通过贝尔曼期望方程描述： <span class="math display">\[
+v_\pi(S_t)=E_{A_t\sim \pi(\cdot |S_t)}[R(S_t,A_t)+\gamma E_{S_{t+1}\sim
+p(\cdot |S_t,A_t)}[v_\pi(S_{t+1})]]\\
+q_\pi(S_t,A_t)=R(S_t,A_t)+\gamma E_{S_{t+1}\sim p(\cdot
+|S_t,A_t),A_{t+1}\sim \pi(\cdot |S_{t+1})}[q_\pi(S_{t+1},A_{t+1})]
+\]</span> 如果 <span class="math inline">\(|S|, |A|\)</span>
+均有限，且状态转移函数 <span class="math inline">\(p\)</span>
+已知，则可以直接求解。</p>
+<h5 id="动态规划dp">动态规划（DP）</h5>
+<p>传统的动态规划一般在 DAG 上进行，但强化学习的状态转移并不是
+DAG。不过类似 Bellman 最短路算法的迭代求解，上述 Bellman
+期望方程也可以迭代求解。</p>
+<p>策略迭代法交替执行以下两个阶段：策略评估阶段(E)和策略更新阶段(I)。</p>
+<p>E阶段通过迭代法求解当前策略 <span class="math inline">\(\pi\)</span>
+在每个状态的 <span class="math inline">\(v_\pi(s)\)</span>。
+I阶段则使用上次计算出的 <span class="math inline">\(v_\pi(s)\)</span>
+贪心更新策略，即每一步都采取让下一状态期望价值最高的走法。</p>
+<p>这里需要的理论保证是：执行 Bellman 算法迭代求解确实能让 <span
+class="math inline">\(v_\pi(s)\)</span> 收敛。不妨将 Bellman
+算法的迭代过程定义成算子 <span class="math inline">\(B_\pi\)</span>，即
+<span class="math inline">\(v_{k+1}=B_\pi v_k\)</span>。由于 <span
+class="math inline">\(||Bv_1-Bv_2||\le \gamma||v_1-v_2||\)</span>，因此
+<span class="math display">\[
+||v_m-v_n||\le \sum _{k=n}^{m-1}||B^{k}v_1-B^{k}v_0||\le \sum
+_{k=n}^{m-1}\gamma^{k}||v_1-v_0||\le
+\frac{\gamma^n}{1-\gamma}||v_1-v_0||
+\]</span> 由柯西收敛原理知 <span class="math inline">\(v_k\)</span>
+一定收敛，且 <span class="math inline">\(\gamma\in [0,1)\)</span>
+保证不动点唯一。</p>
+<p>值迭代法让策略和值在每一步一起更新，即 <span class="math display">\[
+v_{k+1}(s)=\max_a(R(s,a)+\gamma\sum
+_{s&#39;}p(s&#39;|s,a)v_k(s&#39;)),\forall s
+\]</span>
+其收敛性同样可通过上面的推导得到保证。但值迭代法和策略迭代法的效率无法直接比较。</p>
+<h5 id="蒙特卡洛估计mc">蒙特卡洛估计（MC）</h5>
+<p>动态规划的方法要求贝尔曼方程中的状态转移是已知的。当状态转移未知时，无法直接计算价值
+<span
+class="math inline">\(v\)</span>。蒙特卡洛估计给出从经验值估计价值的方法：
+<span class="math display">\[
+V(s)=\frac{\sum _{i=1}^nG^{(i)}}{n}
+\]</span> 当第 <span class="math inline">\(n\)</span>
+个样本出现时，可通过如下公式更新：<span
+class="math inline">\(V(s)=V(s)+\frac1n(G^{(n)}-V(s))\)</span>。</p>
+<p>同样的方法也可估计 <span
+class="math inline">\(Q(s,a)\)</span>。由于贪心策略依赖 <span
+class="math inline">\(q\)</span>，因此一般估计的是 <span
+class="math inline">\(q\)</span> 而非 <span
+class="math inline">\(v\)</span>。</p>
+<p>如果只使用当前策略的轨迹参与估计（On-policy），则需要采样成本非常高。重要性采样公式（IS）提供了一种允许使用之前的策略轨迹参与估计（Off-policy）的矫正方法：
+<span class="math display">\[
+E_{\pi}[f(\tau)]=E_{\pi_b}[(\prod_{t=0}^\infty)\frac{\pi(a_t|s_t)}{\pi_b(a_t|s_t)}f(\tau)]
+\]</span> 注意 IS
+公式是无偏的，但是方差会非常高；当两个策略差异较大时很不稳定。</p>
+<h5 id="时序差分学习td">时序差分学习（TD）</h5>
+<p>比较 DP 和 MC 两种方法：DP 需要用完整的 <span
+class="math inline">\(V(s_{t+1})\)</span> 来更新 <span
+class="math inline">\(V(s_t)\)</span>，MC 需要用完整的一条轨迹 <span
+class="math inline">\(G\)</span> 来更新 <span
+class="math inline">\(V(s_t)\)</span>。将两种方法结合起来，就得到时序差分学习（TD）：
+<span class="math display">\[
+V(s_t)=V(s_t)+\alpha(r_{t+1}+\gamma V(s_{t+1})-V(s_t))
+\]</span> 一种拓展是定义 <span class="math inline">\(n\)</span> 步回报
+<span class="math display">\[
+G_t^{(n)}=r_{t+1}+\gamma r_{t+2}+\cdots+\gamma^{n-1}r_{t+n}+\gamma^n
+V(s_{t+n})
+\]</span> 当 <span class="math inline">\(n=1\)</span> 时就得到 TD
+的更新式，当 <span class="math inline">\(n\to\infty\)</span> 就得到 MC
+的更新式。<span class="math inline">\(n\)</span>
+增大的过程偏差减小，方差增加。</p>
+<p>进一步拓展是定义 <span class="math inline">\(\lambda\)</span> 回报：
+<span class="math display">\[
+G_t^\lambda=(1-\lambda)\sum _{n=1}^\infty \lambda^{n-1}G_t^{(n)}
+\]</span> 当 <span class="math inline">\(\lambda=0\)</span> 时得到 TD
+的更新式，当 <span class="math inline">\(\lambda=1\)</span> 就得到 MC
+的更新式。同样靠调节 <span class="math inline">\(\lambda\)</span>
+平衡偏差和方差。</p>
+<p>以上考虑的是 <span class="math inline">\(V\)</span>，TD
+同样可以用来学习 <span class="math inline">\(Q\)</span>，被称为 TD
+控制。</p>
+<p>On-policy 的 TD 控制算法（Sarsa）：每次从当前策略 <span
+class="math inline">\(\pi_b\)</span> 采样行动 <span
+class="math inline">\(a_{t+1}\)</span>，更新 <span
+class="math inline">\(\hat q_t\leftarrow r_{t+1}+\gamma
+Q(s_{t+1},a_{t+1})\)</span> 和 <span
+class="math inline">\(Q(s_t,a_t)\leftarrow Q(s_t,a_t)+\alpha(\hat
+q_t-Q(s_t,a_t))\)</span>。</p>
+<p>Off-policy 的 TD 控制算法（Q-learning）：每次从当前策略 <span
+class="math inline">\(\pi_b\)</span> 采样行动 <span
+class="math inline">\(a_t\)</span>，更新 <span
+class="math inline">\(\hat q_t\leftarrow r_{t+1}+\gamma \max_{a&#39;\in
+A}Q(s_{t+1},a&#39;)\)</span> 和 <span
+class="math inline">\(Q(s_t,a_t)\leftarrow Q(s_t,a_t)+\alpha(\hat
+q_t-Q(s_t,a_t))\)</span>。</p>
+<h5 id="基于价值的深度强化学习dqn">基于价值的深度强化学习（DQN）</h5>
+<p>用神经网络取代有限情况的价值表，用随机梯度下降取代价值表的更新。</p>
+<p>常见的网络 <span class="math inline">\(\phi\)</span> 输入 <span
+class="math inline">\((s,a)\)</span>，输出 <span
+class="math inline">\(Q_\phi(s,a)\)</span>。一种 Naive
+做法是令损失函数为 <span class="math inline">\((\hat
+q_t-Q_\phi(s_t,a_t))^2\)</span>
+并做梯度下降，但这种做法会使用相关性强的样本和不稳定的优化目标，很可能无法收敛。</p>
+<p>合理的做法是利用 Off-policy 的特点，采集多条轨迹并交叉采样成不同的
+batch；同时维护一个单独的网络 <span
+class="math inline">\(Q_{\phi&#39;}\)</span> 用于 TD
+采样，以较低的频率将 <span class="math inline">\(Q_{\phi&#39;}\)</span>
+和 <span class="math inline">\(Q_{\phi}\)</span> 同步。</p>
+<h5 id="策略梯度">策略梯度</h5>
+<p>基于价值的方法在行动空间很大或连续时不适用，而且无法利用之前学到的好策略。基于贪心的更新方式也不利于模型探索或建模较为复杂的策略。基于策略的方法直接优化策略：
+<span class="math display">\[
+J(\pi_\theta)=E_{\pi_\theta}[\sum _{t=0}^\infty\gamma^tr_{t+1}]\\
+\theta \leftarrow\theta +\alpha \hat \nabla_\theta J(\pi_\theta)
+\]</span></p>
+<blockquote>
+<p><strong>定理（策略梯度）</strong>：对于参数为 <span
+class="math inline">\(\theta\)</span> 的策略 <span
+class="math inline">\(\pi_{\theta}\)</span>，其梯度为 <span
+class="math display">\[
+\nabla_\theta J(\pi_\theta)=E_{\pi_\theta}[(\sum
+_{t=0}^\infty\nabla_\theta\log\pi_\theta(a_t|s_t))(\sum
+_{t=0}^\infty\gamma^tr_{t+1})]
+\]</span></p>
+</blockquote>
+<p>证明：对数导数技巧 <span class="math inline">\(\nabla_\theta
+f(\theta)=f(\theta)\nabla _\theta \log f(\theta)\)</span>。 <span
+class="math display">\[
+\begin{align}
+\nabla_\theta J(\pi_\theta)&amp;=\nabla _\theta E_{\pi _\theta }[\sum
+_{t=0}^\infty \gamma ^tr_{t+1}]\\
+&amp;=\nabla_\theta \int p_{\pi_\theta}(\tau)(\sum _{t=0}^\infty\gamma
+^t r_{t+1})d\tau\\
+&amp;=\int \nabla_\theta p_{\pi_\theta}(\tau)(\sum _{t=0}^\infty\gamma
+^t r_{t+1})d\tau\\
+&amp;=\int p_{\pi_\theta}(\tau)\nabla_\theta\log
+p_{\pi_\theta}(\tau)(\sum _{t=0}^\infty\gamma ^t r_{t+1})d\tau\\
+&amp;=E_{\pi_\theta}[\nabla_\theta\log p_{\pi_\theta}(\tau)(\sum
+_{t=0}^\infty\gamma ^t r_{t+1})]\\
+&amp;=E_{\pi_\theta}[(\sum
+_{t=0}^\infty\nabla_\theta\log\pi_\theta(a_t|s_t))(\sum
+_{t=0}^\infty\gamma^tr_{t+1})]
+\end{align}
+\]</span> REINFORCE 算法：直接用 MC 估计期望执行以上算法。损失函数为
+<span class="math display">\[
+L_\theta=\frac1n\sum _{i=1}^n\sum _{t=0}^\infty \gamma^t\log\pi_\theta
+(a_{i,t}|s_{i,t})A_{i,t}
+\]</span> 这里 <span class="math inline">\(A_t\)</span>
+可以有多种版本（目标都是降低方差）：</p>
+<ul>
+<li><p>当 <span class="math inline">\(A_t=G_0\)</span>
+时，等价于原版。</p></li>
+<li><p>Causality：当 <span class="math inline">\(A_t=G_t\)</span>
+时，奖励为 <span class="math inline">\(t\)</span>
+时刻之后获得。因为马尔可夫性：之前获得的奖励与当前决策无关。</p></li>
+<li><p>Baseline：当 <span class="math inline">\(A_t=G_t-V(s_t)\)</span>
+时，减去了 baseline 的比较，降低方差。其中 <span
+class="math inline">\(V(s_t)\)</span> 用另外一个网络估计。</p></li>
+<li><p>GAE：当 <span
+class="math inline">\(A_t=G^\lambda_t-V(s_t)\)</span> 时，额外引入了
+<span class="math inline">\(\lambda\)</span> 回报。</p></li>
+</ul>
+<p>Actor-Critic 算法：策略网络（演员）<span
+class="math inline">\(\pi_\theta\)</span> 和价值估计网络（评论家）<span
+class="math inline">\(V_\phi\)</span>。先用策略网络收集若干条轨迹 <span
+class="math inline">\(\tau_i\)</span>，然后用价值估计网络计算优势值
+<span
+class="math inline">\(A_{i,t}=G^\lambda_{i,t}-V_\phi(s_{i,t})\)</span>。然后用基于价值的学习方法更新价值估计网络，最后用策略梯度的方法更新策略网络。</p>
+<h5 id="trpo-算法">TRPO 算法</h5>
+<p>目前我们得到的 Actor-Critic 算法仍然是 On-policy
+的，采样效率低下，也不保证更新后的策略会比之前的策略更好。</p>
+<p>第一个目标是改成 Off-policy 的方法，即使用 IS 公式。直接带公式会得到
+<span class="math display">\[
+\nabla_\theta
+J(\pi_\theta)=E_{\pi_{old}}[(\prod_t\frac{\pi_\theta(a_t|s_t)}{\pi_{old}(a_t|s_t)})\sum
+_t\nabla_\theta \log\pi_\theta(a_t|s_t)A_t]
+\]</span> 令 <span
+class="math inline">\(\rho_t=\frac{\pi_\theta(a_t|s_t)}{\pi_{old}(a_t|s_t)}\)</span>。则对于每个
+<span class="math inline">\(t&#39;\)</span>，将 <span
+class="math inline">\(t&gt;t&#39;\)</span> 的部分通过条件期望消去，将
+<span class="math inline">\(t&lt;t&#39;\)</span>
+的部分近似忽略，就得到了 $$ <span class="math display">\[\begin{align}
+\nabla_\theta J(\pi_\theta)&amp;\approx E_{\pi_{old}}[\sum
+_t\rho_t(\theta)\nabla_\theta\log\pi_\theta(a_t|s_t)A_t]
+\\ &amp;=E_{\pi_{old}}[\sum _{t}\nabla_\theta \rho _t(\theta)A_t]
+
+\end{align}\]</span> <span class="math display">\[
+此外我们还需要：
+\]</span> J(<em>)-J(</em>{old})=E_E_{<em>{old}}[_t_t()A_t] <span
+class="math display">\[
+定义 $L_\theta=E_{\pi_{old}}[\sum _t
+\rho_t(\theta)A_t]$。为了保证近似的正确性，TRPO 算法利用了定理：
+\]</span> J(</em>)-J(<em>{old})L</em>-CD_{KL}^{} <span
+class="math display">\[
+具体实现上，TRPO将 KL 惩罚项变成平均 KL 约束：
+\]</span> <span class="math display">\[\begin{align}
+\max_\theta\ \ \ &amp; L_\theta\\ s.t.\ \ \ &amp;\frac1T\sum
+_{t=0}^{T-1}E_{s_t\sim
+d_t^{\pi_{old}}}[D_{KL}(\pi_{old}||\pi_\theta)]\le \delta
+\end{align}\]</span> $$ 约束求解算法难以扩展，因此 TRPO 不牛。</p>
+<h5 id="ppo-算法">PPO 算法</h5>
+<p>定义 <span class="math display">\[
+l^{CLIP}_t=\min(\rho_t(\theta)A_t,clip(\rho_t(\theta),1-\varepsilon,1+\varepsilon)A_t)
+\]</span> 并令 <span
+class="math inline">\(L_\theta^{CLIP}=E_{\pi_{old}}[\sum _t
+l_t^{CLIP}]\)</span>。</p>
+<p>其含义为，当策略朝有利方向过大更新后，梯度为自动被裁剪为
+0，不影响更新。</p>
+<p>此外，PPO 还将一次采集的数据划分为多个 mini batch，进行 <span
+class="math inline">\(K\)</span> 个 epoch 的训练。</p>
 
     </div>
 
